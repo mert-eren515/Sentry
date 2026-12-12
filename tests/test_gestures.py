@@ -1,5 +1,5 @@
 from builders import make_person, thumbs_down_hand, thumbs_up_hand, upright_hand
-from gestures import (
+from sentry.gestures import (
     ALL_GESTURES,
     GESTURES,
     GestureWatcher,

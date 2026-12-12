@@ -3,7 +3,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from recognizer import Recognizer, face_file, name_problem
+from sentry.recognizer import Recognizer, face_file, name_problem
 
 
 def unit(*values):

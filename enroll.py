@@ -6,7 +6,7 @@ import cv2
 import numpy as np
 
 from face_detector import FaceDetector
-from recognizer import face_file, name_problem
+from sentry.recognizer import face_file, name_problem
 
 WINDOW = "Save Face"
 

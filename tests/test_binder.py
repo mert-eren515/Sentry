@@ -1,7 +1,8 @@
 import numpy as np
 import pytest
 
-from binder import (
+from builders import FACE_BOX, FACE_WIDTH, make_hand, make_person
+from sentry.binder import (
     HAND_MATCH,
     MAX_REACH,
     IdentityBinder,
@@ -11,7 +12,6 @@ from binder import (
     match_owner,
     owner_hands,
 )
-from builders import FACE_BOX, FACE_WIDTH, make_hand, make_person
 from sentry.skeleton import L_ELBOW, L_EYE, L_WRIST, NOSE, R_EYE, R_WRIST
 
 # --- which skeleton belongs to the face -------------------------------------

@@ -1,6 +1,6 @@
 import pytest
 
-from permissions import Permissions
+from sentry.permissions import Permissions
 
 
 def write(tmp_path, body):
