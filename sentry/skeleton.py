@@ -1,7 +1,7 @@
 """What a detected skeleton is, independent of the model that found it.
 
-Only numpy-level data lives here, so the chain checks and the arm poses can
-be used and tested without loading the pose model.
+Only numpy-level data lives here, so the chain checks can be used and tested
+without loading the pose model.
 """
 
 # COCO-17 keypoint indices. We only care about the head and the arm chain.

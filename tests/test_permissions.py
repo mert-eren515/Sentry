@@ -23,32 +23,32 @@ def test_unlisted_person_is_denied(tmp_path):
 
 def test_star_gesture_grants_everything(tmp_path):
     rights = Permissions(write(tmp_path, 'Mert = ["*"]\n'))
-    assert rights.allowed("Mert", "t_pose")
+    assert rights.allowed("Mert", "peace")
     assert rights.allowed("Mert", "anything")
 
 
 def test_star_person_covers_anyone_recognised(tmp_path):
-    rights = Permissions(write(tmp_path, '"*" = ["hands_up"]\n'))
-    assert rights.allowed("Ayse", "hands_up")
+    rights = Permissions(write(tmp_path, '"*" = ["thumbs_up"]\n'))
+    assert rights.allowed("Ayse", "thumbs_up")
     assert not rights.allowed("Ayse", "fist")
 
 
 def test_an_unidentified_caller_is_always_refused(tmp_path):
     rights = Permissions(write(tmp_path, '"*" = ["*"]\n'))
-    assert not rights.allowed(None, "hands_up")
-    assert not rights.allowed("", "hands_up")
+    assert not rights.allowed(None, "thumbs_up")
+    assert not rights.allowed("", "thumbs_up")
 
 
 def test_missing_file_denies_everything(tmp_path, capsys):
     rights = Permissions(tmp_path / "nope.toml")
-    assert not rights.allowed("Mert", "hands_up")
+    assert not rights.allowed("Mert", "thumbs_up")
     assert "missing" in capsys.readouterr().out
 
 
 def test_missing_section_denies_everything(tmp_path):
     path = tmp_path / "permissions.toml"
     path.write_text("# nothing here\n", encoding="utf-8")
-    assert not Permissions(path).allowed("Mert", "hands_up")
+    assert not Permissions(path).allowed("Mert", "thumbs_up")
 
 
 def test_unknown_gesture_name_is_reported(tmp_path, capsys):
@@ -59,6 +59,14 @@ def test_unknown_gesture_name_is_reported(tmp_path, capsys):
 def test_known_gesture_names_are_not_reported(tmp_path, capsys):
     Permissions(write(tmp_path, 'Mert = ["thumbs_up", "*"]\n'))
     assert "WARNING" not in capsys.readouterr().out
+
+
+def test_removed_arm_poses_are_reported_as_unknown(tmp_path, capsys):
+    # A file written while arm poses existed says so at startup instead of
+    # silently granting nothing for them.
+    rights = Permissions(write(tmp_path, '"*" = ["hands_up", "thumbs_up"]\n'))
+    assert "unknown gesture 'hands_up' for '*'" in capsys.readouterr().out
+    assert rights.allowed("Ayse", "thumbs_up")
 
 
 # --- a file that is written wrongly ----------------------------------------

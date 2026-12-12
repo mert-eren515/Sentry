@@ -111,11 +111,10 @@ def main():
                                            people, hands)
 
             # Gestures are only read once the identity is verified, so an unrecognised
-            # person waving their arms cannot trigger anything.
+            # person showing a gesture cannot trigger anything.
             verified = binder.state == binder.BOUND and owner is not None
             # Only hands the binder tied to the owner's own arms are read for fingers.
-            gesture, fired = watcher.update(owner if verified else None,
-                                            binder.owned_hands if verified else ())
+            gesture, fired = watcher.update(binder.owned_hands if verified else ())
             if fired:
                 granted = rights.allowed(binder.identity, gesture)
                 on_gesture(binder.identity, gesture, granted)

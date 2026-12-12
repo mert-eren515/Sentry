@@ -1,14 +1,5 @@
-from builders import make_person, thumbs_down_hand, thumbs_up_hand, upright_hand
-from sentry.gestures import (
-    ALL_GESTURES,
-    GESTURES,
-    GestureWatcher,
-    arms_crossed,
-    hands_up,
-    left_arm_raised,
-    right_arm_raised,
-    t_pose,
-)
+from builders import thumbs_down_hand, thumbs_up_hand, upright_hand
+from sentry.gestures import ALL_GESTURES, GestureWatcher
 from sentry.hand_gestures import (
     HAND_GESTURES,
     fingers_up,
@@ -19,55 +10,10 @@ from sentry.hand_gestures import (
     thumbs_down,
     thumbs_up,
 )
-from sentry.skeleton import L_SHOULDER, NOSE, R_SHOULDER
 
-HANDS_UP = make_person(L_WRIST=(400, 50), R_WRIST=(240, 50))
-LEFT_UP = make_person(L_WRIST=(410, 50))
-RIGHT_UP = make_person(R_WRIST=(230, 50))
-CROSSED = make_person(L_WRIST=(280, 260), R_WRIST=(360, 260))
-T_POSE = make_person(L_WRIST=(520, 205), R_WRIST=(120, 205))
-STANDING = make_person()
-
-
-# --- arm poses --------------------------------------------------------------
-
-def test_hands_up():
-    assert hands_up(HANDS_UP)
-    assert not hands_up(STANDING)
-    assert not hands_up(make_person(drop=(NOSE,), L_WRIST=(400, 50), R_WRIST=(240, 50)))
-
-
-def test_one_arm_raised_uses_the_persons_own_side():
-    assert left_arm_raised(LEFT_UP) and not right_arm_raised(LEFT_UP)
-    assert right_arm_raised(RIGHT_UP) and not left_arm_raised(RIGHT_UP)
-
-
-def test_both_arms_up_is_not_one_arm_raised():
-    assert not left_arm_raised(HANDS_UP)
-    assert not right_arm_raised(HANDS_UP)
-
-
-def test_arms_crossed():
-    assert arms_crossed(CROSSED)
-    assert not arms_crossed(STANDING)
-    # Crossed but down by the hips is not arms crossed.
-    assert not arms_crossed(make_person(L_WRIST=(280, 400), R_WRIST=(360, 400)))
-
-
-def test_t_pose():
-    assert t_pose(T_POSE)
-    assert not t_pose(STANDING)
-
-
-def test_poses_need_both_shoulders():
-    assert not t_pose(make_person(drop=(L_SHOULDER,), L_WRIST=(520, 205), R_WRIST=(120, 205)))
-    assert not arms_crossed(make_person(drop=(R_SHOULDER,), L_WRIST=(280, 260), R_WRIST=(360, 260)))
-
-
-def test_poses_reject_a_collapsed_shoulder_line():
-    squashed = make_person(L_SHOULDER=(320, 200), R_SHOULDER=(320.5, 200),
-                           L_WRIST=(520, 205), R_WRIST=(120, 205))
-    assert not t_pose(squashed)
+# The arm poses read from the skeleton until they were removed.
+ARM_POSES = {"hands_up", "left_arm_raised", "right_arm_raised", "arms_crossed", "t_pose"}
+FIST = upright_hand(False, False, False, False, False)
 
 
 # --- finger shapes ----------------------------------------------------------
@@ -108,37 +54,39 @@ def test_an_upright_open_thumb_alone_is_not_thumbs_up():
 def test_gesture_priority_order():
     assert list(HAND_GESTURES) == ["thumbs_up", "thumbs_down", "peace",
                                    "pointing", "open_palm", "fist"]
-    assert list(GESTURES) == ["t_pose", "arms_crossed", "hands_up",
-                              "left_arm_raised", "right_arm_raised"]
-    assert set(ALL_GESTURES) == set(HAND_GESTURES) | set(GESTURES)
+    assert set(ALL_GESTURES) == set(HAND_GESTURES)
+
+
+def test_arm_poses_are_no_longer_gestures():
+    assert not ARM_POSES & set(ALL_GESTURES)
 
 
 # --- the watcher: hold, fire once, re-arm -----------------------------------
 
-def test_a_pose_must_hold_for_three_frames_and_fires_once():
+def test_a_gesture_must_hold_for_three_frames_and_fires_once():
     watcher = GestureWatcher()
-    results = [watcher.update(HANDS_UP) for _ in range(4)]
+    results = [watcher.update([thumbs_up_hand()]) for _ in range(4)]
     assert results == [(None, False), (None, False),
-                       ("hands_up", True), ("hands_up", False)]
+                       ("thumbs_up", True), ("thumbs_up", False)]
 
 
-def test_a_pose_fires_again_after_it_is_released():
+def test_a_gesture_fires_again_after_it_is_released():
     watcher = GestureWatcher()
     for _ in range(4):
-        watcher.update(HANDS_UP)
-    released = [watcher.update(STANDING) for _ in range(3)]
+        watcher.update([thumbs_up_hand()])
+    released = [watcher.update(()) for _ in range(3)]
     assert released[-1] == (None, False)
-    again = [watcher.update(HANDS_UP) for _ in range(3)]
-    assert again[-1] == ("hands_up", True)
+    again = [watcher.update([thumbs_up_hand()]) for _ in range(3)]
+    assert again[-1] == ("thumbs_up", True)
 
 
-def test_finger_shapes_win_over_arm_poses():
+def test_the_earlier_gesture_in_the_list_wins_when_two_hands_disagree():
     watcher = GestureWatcher()
     for _ in range(3):
-        result = watcher.update(HANDS_UP, [thumbs_up_hand()])
+        result = watcher.update([FIST, thumbs_up_hand()])
     assert result == ("thumbs_up", True)
 
 
-def test_nothing_fires_without_a_person_or_hands():
+def test_nothing_fires_without_hands():
     watcher = GestureWatcher()
-    assert [watcher.update(None) for _ in range(5)] == [(None, False)] * 5
+    assert [watcher.update() for _ in range(5)] == [(None, False)] * 5

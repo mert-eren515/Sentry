@@ -118,7 +118,7 @@ the model download are covered without a camera or a model:
 ```toml
 [permissions]
 Mert = ["*"]                        # every gesture
-"*" = ["hands_up", "thumbs_up"]     # anyone recognised
+"*" = ["thumbs_up"]                 # anyone recognised
 ```
 
 Unlisted person, unlisted gesture and unidentified caller are all denied.
@@ -127,13 +127,9 @@ fail silently as a refusal. A value that is not a list (`Mert = "fist"`) is
 reported and ignored, and a file that is not valid TOML stops the program with
 the position of the mistake.
 
-| Arm poses | Finger poses |
-|---|---|
-| `hands_up`, `arms_crossed`, `t_pose` | `thumbs_up`, `thumbs_down`, `peace` |
-| `left_arm_raised`, `right_arm_raised` | `pointing`, `open_palm`, `fist` |
-
-Left and right are the person's own, not the side of the screen. Hook a real
-action into `on_gesture` in `main.py`; it prints by default.
+The gestures are finger shapes: `thumbs_up`, `thumbs_down`, `peace`,
+`pointing`, `open_palm`, `fist`. Hook a real action into `on_gesture` in
+`main.py`; it prints by default.
 
 ## Files
 
@@ -151,7 +147,7 @@ the scripts use is in the `sentry/` package.
 | `sentry/pose_detector.py` `sentry/skeleton.py` | skeletons and the arm chain (model / data) |
 | `sentry/hand_detector.py` `sentry/hand_gestures.py` | landmarks and finger shapes |
 | `sentry/binder.py` | chain checks and the state machine |
-| `sentry/gestures.py` `sentry/permissions.py` | arm poses, gesture latch, access rules |
+| `sentry/gestures.py` `sentry/permissions.py` | gesture latch, access rules |
 | `sentry/paths.py` | where models and faces are kept |
 | `tests/` | tests for everything above that is not a model |
 
