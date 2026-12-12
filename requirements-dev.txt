@@ -1,0 +1,5 @@
+# Test and lint tools. Install on top of the runtime setup from the README.
+# requirements.txt is deliberately not included here: reinstalling it would
+# bring back the CPU build of onnxruntime that the setup removes.
+pytest==9.2.0
+ruff==0.17.7

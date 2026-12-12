@@ -1,0 +1,20 @@
+# Tool settings only. The project is a set of scripts, not an installable
+# package: dependencies are pinned in requirements.txt and installed as the
+# README describes, because the CUDA builds need steps pip alone cannot express.
+
+[tool.pytest.ini_options]
+# The modules live at the top level of the project rather than in a package,
+# so the project folder itself goes on the import path.
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+# tomllib, used for permissions.toml, needs Python 3.11.
+target-version = "py311"
+extend-exclude = ["models", "faces"]
+
+[tool.ruff.lint.isort]
+# Project modules sit at the top level, next to the scripts.
+known-first-party = ["binder", "face_detector", "gestures", "gpu", "hand_detector",
+                     "hand_gestures", "paths", "permissions", "pose_detector",
+                     "recognizer", "skeleton", "voting", "builders"]
