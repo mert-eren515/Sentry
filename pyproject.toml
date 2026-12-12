@@ -1,10 +1,10 @@
-# Tool settings only. The project is a set of scripts, not an installable
-# package: dependencies are pinned in requirements.txt and installed as the
-# README describes, because the CUDA builds need steps pip alone cannot express.
+# Tool settings only. The sentry package is not meant to be installed:
+# dependencies are pinned in requirements.txt and installed as the README
+# describes, because the CUDA builds need steps pip alone cannot express.
 
 [tool.pytest.ini_options]
-# The modules live at the top level of the project rather than in a package,
-# so the project folder itself goes on the import path.
+# main.py finds the sentry package because it sits next to it in the project
+# folder; the tests get the same by putting that folder on the import path.
 pythonpath = ["."]
 testpaths = ["tests"]
 
@@ -14,6 +14,5 @@ target-version = "py311"
 extend-exclude = ["models", "faces"]
 
 [tool.ruff.lint.isort]
-# Project modules sit at the top level, next to the scripts.
-known-first-party = ["sentry", "face_detector", "hand_detector", "pose_detector",
-                     "builders"]
+# The project's own code: the sentry package, and builders, the tests' helper.
+known-first-party = ["sentry", "builders"]

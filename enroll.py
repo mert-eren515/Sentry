@@ -5,7 +5,7 @@ gpu.enable()
 import cv2
 import numpy as np
 
-from face_detector import FaceDetector
+from sentry.face_detector import FaceDetector
 from sentry.recognizer import face_file, name_problem
 
 WINDOW = "Save Face"

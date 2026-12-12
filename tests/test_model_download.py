@@ -4,7 +4,7 @@ import io
 
 import pytest
 
-import hand_detector
+from sentry import hand_detector
 
 GOOD = b"model bytes " * 1000
 

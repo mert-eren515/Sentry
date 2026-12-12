@@ -2,8 +2,7 @@
 
 
 def test_old_import_paths_still_work():
-    import pose_detector
-    from sentry import recognizer, skeleton, voting
+    from sentry import pose_detector, recognizer, skeleton, voting
 
     assert pose_detector.Person is skeleton.Person
     assert pose_detector.ARMS is skeleton.ARMS

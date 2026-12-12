@@ -7,12 +7,12 @@ from concurrent.futures import ThreadPoolExecutor
 
 import cv2
 
-from face_detector import FaceDetector
-from hand_detector import HandDetector
-from pose_detector import PoseDetector
 from sentry.binder import IdentityBinder, match_owner
+from sentry.face_detector import FaceDetector
 from sentry.gestures import GestureWatcher
+from sentry.hand_detector import HandDetector
 from sentry.permissions import Permissions
+from sentry.pose_detector import PoseDetector
 from sentry.recognizer import Recognizer
 from sentry.voting import Voter
 
