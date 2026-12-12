@@ -1,4 +1,4 @@
-from voting import Voter
+from sentry.voting import Voter
 
 
 def feed(voter, values):

@@ -5,7 +5,7 @@ import numpy as np
 from sentry.paths import FACES_DIR
 
 # Voter used to live here; it is re-exported so existing imports work.
-from voting import Voter
+from sentry.voting import Voter
 
 __all__ = ["Recognizer", "Voter", "face_file", "name_problem"]
 

@@ -14,7 +14,7 @@ from hand_detector import HandDetector
 from permissions import Permissions
 from pose_detector import PoseDetector
 from recognizer import Recognizer
-from voting import Voter
+from sentry.voting import Voter
 
 WINDOW = "Sentry"
 COLORS = {"OK": (0, 255, 0), "WARN": (0, 165, 255), "ALARM": (0, 0, 255)}

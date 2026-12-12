@@ -12,7 +12,7 @@ from binder import (
     owner_hands,
 )
 from builders import FACE_BOX, FACE_WIDTH, make_hand, make_person
-from skeleton import L_ELBOW, L_EYE, L_WRIST, NOSE, R_EYE, R_WRIST
+from sentry.skeleton import L_ELBOW, L_EYE, L_WRIST, NOSE, R_EYE, R_WRIST
 
 # --- which skeleton belongs to the face -------------------------------------
 

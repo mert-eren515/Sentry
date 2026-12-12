@@ -9,7 +9,7 @@ from gestures import (
     right_arm_raised,
     t_pose,
 )
-from hand_gestures import (
+from sentry.hand_gestures import (
     HAND_GESTURES,
     fingers_up,
     fist,
@@ -19,7 +19,7 @@ from hand_gestures import (
     thumbs_down,
     thumbs_up,
 )
-from skeleton import L_SHOULDER, NOSE, R_SHOULDER
+from sentry.skeleton import L_SHOULDER, NOSE, R_SHOULDER
 
 HANDS_UP = make_person(L_WRIST=(400, 50), R_WRIST=(240, 50))
 LEFT_UP = make_person(L_WRIST=(410, 50))

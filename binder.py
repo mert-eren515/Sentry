@@ -2,7 +2,7 @@ import time
 
 import numpy as np
 
-from voting import Voter
+from sentry.voting import Voter
 
 # A face is roughly 15 cm wide and the distance from the head to a fully
 # extended hand is roughly 85 cm, so a wrist further than ~6 face widths from

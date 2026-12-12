@@ -1,8 +1,8 @@
 import numpy as np
 
-from hand_gestures import HAND_GESTURES
-from skeleton import L_SHOULDER, L_WRIST, NOSE, R_SHOULDER, R_WRIST
-from voting import Voter
+from sentry.hand_gestures import HAND_GESTURES
+from sentry.skeleton import L_SHOULDER, L_WRIST, NOSE, R_SHOULDER, R_WRIST
+from sentry.voting import Voter
 
 # Every measurement below is divided by the shoulder width. That is the same
 # trick the reach test in binder.py uses: it makes the thresholds independent of

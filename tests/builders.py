@@ -10,7 +10,7 @@ from types import SimpleNamespace
 
 import numpy as np
 
-from skeleton import (
+from sentry.skeleton import (
     L_ELBOW,
     L_EYE,
     L_SHOULDER,

@@ -16,7 +16,7 @@ from ultralytics import YOLO
 
 # The keypoint layout and the Person class live in skeleton.py, which needs
 # nothing beyond numpy. They are re-exported here so existing imports work.
-from skeleton import (
+from sentry.skeleton import (
     ARMS,
     L_ELBOW,
     L_EYE,
