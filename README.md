@@ -68,7 +68,7 @@ For CUDA on Windows, install the CUDA build of torch:
 
 NVIDIA publishes the `nvidia-*-cu13` runtime wheels for Linux only, so there is
 no pip route to the CUDA DLLs on Windows. The CUDA build of torch bundles the
-same DLLs in `torch/lib`, and `gpu.py` points onnxruntime at them - no
+same DLLs in `torch/lib`, and `sentry/gpu.py` points onnxruntime at them - no
 system-wide CUDA toolkit needed. Without it everything still runs, on the CPU.
 
 Models download themselves into `models/` on first run (~350 MB). The hand
@@ -78,7 +78,7 @@ interrupted download is simply retried on the next start.
 ### Linux
 
 Not tested, but nothing in the code is Windows-only any more. The steps are the
-same with `.venv/bin/python` in place of `.venv/Scripts/python.exe`. `gpu.py`
+same with `.venv/bin/python` in place of `.venv/Scripts/python.exe`. `sentry/gpu.py`
 skips the Windows DLL setup there; onnxruntime loads the CUDA libraries from
 NVIDIA's `nvidia-*-cu13` pip wheels instead.
 
@@ -137,31 +137,35 @@ action into `on_gesture` in `main.py`; it prints by default.
 
 ## Files
 
+The two scripts and `permissions.toml` sit in the project folder; everything
+the scripts use is in the `sentry/` package.
+
 | | |
 |---|---|
 | `main.py` | the loop |
 | `enroll.py` | face enrolment |
-| `gpu.py` | CUDA bootstrap, import first |
-| `face_detector.py` `recognizer.py` | identity and enrolment names |
-| `voting.py` | the frame-voting `Voter` |
-| `pose_detector.py` `skeleton.py` | skeletons and the arm chain (model / data) |
-| `hand_detector.py` `hand_gestures.py` | landmarks and finger shapes |
-| `binder.py` | chain checks and the state machine |
-| `gestures.py` `permissions.py` | arm poses, gesture latch, access rules |
-| `paths.py` | where models and faces are kept |
+| `permissions.toml` | who may use which gesture |
+| `sentry/gpu.py` | CUDA bootstrap, import first |
+| `sentry/face_detector.py` `sentry/recognizer.py` | identity and enrolment names |
+| `sentry/voting.py` | the frame-voting `Voter` |
+| `sentry/pose_detector.py` `sentry/skeleton.py` | skeletons and the arm chain (model / data) |
+| `sentry/hand_detector.py` `sentry/hand_gestures.py` | landmarks and finger shapes |
+| `sentry/binder.py` | chain checks and the state machine |
+| `sentry/gestures.py` `sentry/permissions.py` | arm poses, gesture latch, access rules |
+| `sentry/paths.py` | where models and faces are kept |
 | `tests/` | tests for everything above that is not a model |
 
 ## Tuning
 
 | Where | Default | |
 |---|---|---|
-| `recognizer.py` | `threshold=0.38` | face match; lower accepts more |
-| `binder.py` | `lease=5.0` | seconds the identity survives a missing face |
-| `binder.py` | `hands_timeout=15.0` | seconds to show both hands |
-| `binder.py` | `MAX_REACH=6.0` | wrist distance from the head, in face widths |
-| `binder.py` | `HAND_MATCH=1.5` | hand-to-wrist match distance, same unit |
+| `sentry/recognizer.py` | `threshold=0.38` | face match; lower accepts more |
+| `sentry/binder.py` | `lease=5.0` | seconds the identity survives a missing face |
+| `sentry/binder.py` | `hands_timeout=15.0` | seconds to show both hands |
+| `sentry/binder.py` | `MAX_REACH=6.0` | wrist distance from the head, in face widths |
+| `sentry/binder.py` | `HAND_MATCH=1.5` | hand-to-wrist match distance, same unit |
 | `main.py` | `FACE_EVERY=3` | run the face model every Nth frame while `BOUND` |
-| `voting.py` | `Voter(5, 3)` | frames voted, votes needed |
+| `sentry/voting.py` | `Voter(5, 3)` | frames voted, votes needed |
 
 Distances are measured in face widths rather than pixels, so they hold at any
 distance from the camera.
