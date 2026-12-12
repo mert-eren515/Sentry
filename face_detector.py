@@ -1,7 +1,7 @@
 import cv2
 from insightface.app import FaceAnalysis
 
-from paths import PROJECT_DIR
+from sentry.paths import PROJECT_DIR
 
 
 class FaceDetector:

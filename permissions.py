@@ -2,7 +2,7 @@ import tomllib
 from pathlib import Path
 
 from gestures import ALL_GESTURES
-from paths import PROJECT_DIR
+from sentry.paths import PROJECT_DIR
 
 DEFAULT_PATH = PROJECT_DIR / "permissions.toml"
 

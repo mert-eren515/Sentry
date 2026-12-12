@@ -9,7 +9,7 @@ from types import ModuleType
 
 import pytest
 
-import gpu
+from sentry import gpu
 
 
 @pytest.fixture

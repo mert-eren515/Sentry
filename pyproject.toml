@@ -15,6 +15,6 @@ extend-exclude = ["models", "faces"]
 
 [tool.ruff.lint.isort]
 # Project modules sit at the top level, next to the scripts.
-known-first-party = ["binder", "face_detector", "gestures", "gpu", "hand_detector",
-                     "hand_gestures", "paths", "permissions", "pose_detector",
+known-first-party = ["sentry", "binder", "face_detector", "gestures", "hand_detector",
+                     "hand_gestures", "permissions", "pose_detector",
                      "recognizer", "skeleton", "voting", "builders"]

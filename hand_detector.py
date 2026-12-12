@@ -8,7 +8,7 @@ import cv2
 import mediapipe as mp
 import numpy as np
 
-from paths import MODELS_DIR
+from sentry.paths import MODELS_DIR
 
 MODEL_PATH = MODELS_DIR / "hand_landmarker.task"
 MODEL_URL = ("https://storage.googleapis.com/mediapipe-models/hand_landmarker/"

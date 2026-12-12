@@ -2,7 +2,7 @@ from pathlib import Path
 
 import numpy as np
 
-from paths import FACES_DIR
+from sentry.paths import FACES_DIR
 
 # Voter used to live here; it is re-exported so existing imports work.
 from voting import Voter

@@ -89,7 +89,7 @@ def test_unsafe_names_are_refused_with_a_reason(name, reason):
 
 
 def test_faces_live_in_the_project_folder_whatever_the_working_directory():
-    import paths
+    from sentry import paths
     assert face_file("Mert") == paths.PROJECT_DIR / "faces" / "Mert.npy"
     assert face_file("Mert").is_absolute()
     assert Recognizer.__init__.__defaults__[0] == paths.FACES_DIR

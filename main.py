@@ -1,4 +1,4 @@
-import gpu
+from sentry import gpu
 
 gpu.enable()
 

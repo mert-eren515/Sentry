@@ -1,6 +1,6 @@
 import os
 
-from paths import MODELS_DIR
+from sentry.paths import MODELS_DIR
 
 MODELS_DIR.mkdir(exist_ok=True)
 
